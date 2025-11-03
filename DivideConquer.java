@@ -1,8 +1,8 @@
 public class DivideConquer {
 
-    public static void printArr(int arr[]) {
-        for(int i = 0; i < arr.length; i++) {
-            System.out.print(arr[i] + " ");
+    public static void printArr(String str[]) {
+        for(int i = 0; i < str.length; i++) {
+            System.out.print(str[i] + " ");
         }
     }
 
@@ -121,10 +121,95 @@ public class DivideConquer {
             }
         }
     }
+
+    // 4. Merge Sort for strings 
+    public static void mergeSortString(String str[] , int si, int ei) {
+        if(si >= ei) {
+            return;
+        }
+
+        int mid = si + (ei - si) / 2;
+        mergeSortString(str, si, mid);
+        mergeSortString(str, mid+1, ei);
+
+        mergeStr(str, si, mid, ei);
+    }
+
+    public static void mergeStr(String str[], int si, int mid, int ei) {
+        String temp[] = new String[ei-si+1];
+        int i = si;
+        int j = mid+1;
+        int k = 0;
+
+        while(i <= mid && j <= ei) {
+            if(str[i].compareTo(str[j]) < 0) {
+                temp[k] = str[i];
+                i++;
+            } else {
+                temp[k] = str[j];
+                j++;
+            }
+            k++;
+        }
+
+        while(i <= mid) {
+            temp[k++] = str[i++];
+        }
+
+        while(j <= ei) {
+            temp[k++] = str[j++];
+        }
+
+        for(k = 0, i = si; k < temp.length; i++, k++) {
+            str[i] = temp[k];
+        }
+    }
+
+
+    // 5. Calculate x^n
+    public static int power(int x, int n) {
+        if(n == 0) {
+            return 1;
+        }
+
+        int halfPower = power(x, n/2);
+        int halfPowerSquare = halfPower * halfPower;
+
+        if(n % 2 != 0) {
+            return x * halfPowerSquare;
+        }
+
+        return halfPowerSquare;
+    }
+
+    // 6. Factorial
+    public static int fact(int n) {
+        if(n == 0 || n == 1) {
+            return 1;
+        }
+
+        return n * fact(n-1);
+    } 
+
+    // 7. Fibonacci
+    public static int fib(int n) {
+        if(n == 0 || n == 1) {
+            return n;
+        }
+
+        return fib(n-1) + fib(n-2);
+    }
+
+    // 8. Sum of Digits
+    public static int sumOfDig(int n) {
+        if(n == 0) {
+            return 0;
+        }
+
+        return (n % 10) + sumOfDig(n/10);
+    }
+
     public static void main(String args[]) {
-        int arr[] = {4, 5, 6, 7, 0, 1, 2};
-        int target = 0;
-        int idx = search(arr, target, 0, arr.length-1);
-        System.out.println(idx);
+        System.out.println(sumOfDig(1234));
     }
 }
