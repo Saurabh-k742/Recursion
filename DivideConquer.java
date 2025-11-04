@@ -209,7 +209,40 @@ public class DivideConquer {
         return (n % 10) + sumOfDig(n/10);
     }
 
+    // 9. Reverse a string 
+    public static String reverse(String str) {
+        if(str.length() <= 1) {
+            return str;
+        }
+
+        return reverse(str.substring(1)) + str.charAt(0);
+    }
+
+    // 10. Check if string is palindrome or not
+    public static boolean isPalindrome(String str) {
+        if(str.length() <= 1) {
+            return true;
+        }
+
+        if(str.charAt(0) != str.charAt(str.length()-1)) {
+            return false;
+        }
+
+        return isPalindrome(str.substring(1, str.length()-1));
+    }
+
+    // 11. Minimum in array
+    public static int findMin(int arr[], int idx) {
+        if(idx == arr.length-1) {
+            return arr[idx];
+        }
+
+        int minInRestArr = findMin(arr, idx+1);
+        return Math.min(arr[idx], minInRestArr);
+    }
+
     public static void main(String args[]) {
-        System.out.println(sumOfDig(1234));
+        int arr[] = {1, 5, 4, 7, 12};
+        System.out.println(findMin(arr, 0));
     }
 }
